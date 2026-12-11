@@ -33,3 +33,120 @@ Practical network traffic analysis and DNS protocol inspection using Wireshark
 ### DNS Response Analysis
 
 ![Wireshark DNS Response](dns-response.png.jpeg)
+
+
+
+---
+
+# Experiment 02: TCP, UDP and TLS Traffic Analysis
+
+## 1. Objective
+
+To understand the differences between TCP and UDP communication and observe how HTTPS traffic uses TCP and TLS by analysing real network packets using Wireshark.
+
+## 2. Tools and Environment
+
+- Operating System: Kali Linux
+- Network Interface: wlan
+- Packet Analysis Tool: Wireshark
+- DNS Testing Tool: nslookup
+- HTTP Testing Tool: curl
+
+## 3. Commands Used
+
+### Generate DNS Traffic
+
+```bash
+nslookup example.com
+```
+
+### Generate HTTPS Traffic
+
+```bash
+curl --http1.1 -I https://example.com
+```
+
+## 4. Wireshark Display Filters
+
+### UDP Traffic
+
+```text
+udp
+```
+
+### TCP Traffic
+
+```text
+tcp
+```
+
+### TCP Connection Initiation
+
+```text
+tcp.flags.syn == 1
+```
+
+### Isolate a TCP Conversation
+
+```text
+tcp.stream eq 0
+```
+
+## 5. Practical Observations
+
+### A. UDP Analysis
+
+- Captured UDP network packets.
+- Observed DNS queries and responses.
+- Identified DNS communication using destination port 53.
+- Also observed NTP packets in the capture.
+
+### B. TCP Three-Way Handshake
+
+Identified the following TCP packets:
+
+1. SYN - Client initiates a connection.
+2. SYN-ACK - Server acknowledges and responds.
+3. ACK - Client acknowledges the server.
+
+This confirmed the TCP connection establishment sequence.
+
+### C. TLS Handshake Analysis
+
+After the TCP handshake, observed:
+
+- TLS Client Hello.
+- TLS Server Hello.
+- Change Cipher Spec.
+- TCP acknowledgement packets.
+- TLS Application Data.
+
+The Client Hello contained SNI indicating:
+
+```text
+example.com
+```
+
+### D. TLS Application Data Inspection
+
+Observed the following details in Wireshark:
+
+- TLS Version: TLS 1.2
+- Version value: 0x0303
+- Content Type: Application Data (23)
+- Observed record length: 3856 bytes
+
+The application data was protected by TLS encryption.
+
+## 6. Key Learnings
+
+- Understood the difference between connection-oriented TCP and connectionless UDP.
+- Observed the TCP three-way handshake.
+- Learned how TCP acknowledgements work.
+- Understood the purpose of TLS in securing communication.
+- Identified SNI in a TLS Client Hello.
+- Observed TLS Application Data in encrypted HTTPS communication.
+
+## 7. Conclusion
+
+This experiment provided practical experience in analysing TCP and UDP traffic and understanding how TLS protects application communication over a TCP connection.
