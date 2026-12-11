@@ -28,3 +28,8 @@ Practical network traffic analysis and DNS protocol inspection using Wireshark
 - Learned the difference between A and AAAA records.
 - Inspected DNS answer resource records.
 - Understood how DNS provides IPv4 and IPv6 addresses.
+## Evidence
+
+### DNS Response Analysis
+
+![Wireshark DNS Response](dns-response.png.jpeg)
