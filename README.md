@@ -150,3 +150,18 @@ The application data was protected by TLS encryption.
 ## 7. Conclusion
 
 This experiment provided practical experience in analysing TCP and UDP traffic and understanding how TLS protects application communication over a TCP connection.
+
+
+---
+
+## Experiment 02 - Practical Evidence
+
+### 1. TCP Three-Way Handshake
+![TCP Handshake](tcp-handshake.jpeg)
+
+### 2. TLS Application Data Inspection
+![TLS Application Data](tlc-application-data.jpeg)
+
+### 3. UDP Traffic Analysis
+![UDP Traffic](udp-%20data.jpeg)
+
